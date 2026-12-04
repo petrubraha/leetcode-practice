@@ -1,33 +1,36 @@
-class Node {
-public:
-    int value, minimum;
-    Node *next;
-    Node(int value, int minimum, Node *next) : value(value), minimum(minimum), next(next) {}
-};
-
 class MinStack {
-    Node *node;
+    stack<long long> s;
+    long long minimum;
 public:
-    void push(int value) {
-        int minimum = value;
-        if (node) {
-            minimum = min(node->minimum, value);
+    void push(long long value) {
+        if (s.empty()) {
+            s.push(value);
+            minimum = value;
+        } else if (value < minimum) {
+            long long encoded = value + (value - minimum);
+            s.push(encoded);
+            minimum = value;
+        } else {
+            s.push(value);
         }
-        node = new Node(value, minimum, node);
     }
     
     void pop() {
-        Node *iter = node;
-        node = node->next;
-        delete iter;
+        long long value = s.top(); s.pop();
+        if (value < minimum) {
+            // the value == encoded.
+            // the minimum == old value.
+            minimum = 2 * minimum - value;
+        }
     }
     
-    int top() {
-        return node->value;
+    long long top() {
+        long long value = s.top();
+        return value < minimum ? minimum : value;
     }
     
-    int getMin() {
-        return node->minimum;
+    long long getMin() {
+        return minimum;
     }
 };
 
@@ -36,6 +39,6 @@ public:
  * MinStack* obj = new MinStack();
  * obj->push(value);
  * obj->pop();
- * int param_3 = obj->top();
- * int param_4 = obj->getMin();
+ * long long param_3 = obj->top();
+ * long long param_4 = obj->getMin();
  */
