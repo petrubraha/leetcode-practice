@@ -1,23 +1,20 @@
 class Solution {
-    int getFreqMax(int* freq) {
-        int freqMax = 0;
-        for (int i = 0; i < 26; ++i) {
-            freqMax = max(freqMax, freq[i]);
-        }
-        return freqMax;
-    }
-
 public:
     int characterReplacement(string s, int k) {
-        int maxLen = 0, sLen = s.size();
-        int l = 0, r = 0;
+        int n = s.size(), l = 0, r = 0;
         int freq[26] = {};
+        int result = 0;
         freq[s[r] - 'A']++;
-        while (r < sLen) {
-            int wLen = r - l + 1;
-            if (wLen - getFreqMax(freq) <= k) {
-                maxLen = max(maxLen, wLen);
-                if (++r == sLen) {
+        while (r < n) {
+            int windowSize = r - l + 1;
+            int dominantFreq = freq[0];
+            for (char i = 1; i < 26; ++i) {
+                dominantFreq = max(dominantFreq, freq[i]);
+            }
+            if (windowSize - dominantFreq <= k) {
+                result = max(result, windowSize);
+                r++;
+                if (r >= n) {
                     break;
                 }
                 freq[s[r] - 'A']++;
@@ -26,6 +23,6 @@ public:
                 l++;
             }
         }
-        return maxLen;
+        return result;       
     }
 };
