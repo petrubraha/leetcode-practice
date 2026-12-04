@@ -1,25 +1,35 @@
 class MinStack {
-    stack<int> values, minimums;
-public:
+    stack<int> vals, mins;
+public:    
     void push(int value) {
-        values.push(value);
-        if (minimums.empty()) {
-            return minimums.push(value);
+        if (vals.empty()) {
+            vals.push(value);
+            mins.push(value);
+        } else {
+            vals.push(value);
+            mins.push(min(value, mins.top()));
         }
-        int prevTop = minimums.top();
-        minimums.push(min(prevTop, value));
     }
     
     void pop() {
-        values.pop();
-        minimums.pop();
+        vals.pop();
+        mins.pop();
     }
     
     int top() {
-        return values.top();
+        return vals.top();
     }
     
     int getMin() {
-        return minimums.top();
+        return mins.top();
     }
 };
+
+/**
+ * Your MinStack object will be instantiated and called as such:
+ * MinStack* obj = new MinStack();
+ * obj->push(value);
+ * obj->pop();
+ * int param_3 = obj->top();
+ * int param_4 = obj->getMin();
+ */
