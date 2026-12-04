@@ -14,17 +14,21 @@ public:
         ListNode *head = new ListNode(), *iter = head;
         int carry = 0;
         while (l1 || l2 || carry) {
-            int v1 = l1 ? l1->val : 0;
-            int v2 = l2 ? l2->val : 0;
-            int sum = v1 + v2 + carry;
+            int sum = carry;
+            if (l1) {
+                sum += l1->val;
+                l1 = l1->next;
+            }
+            if (l2) {
+                sum += l2->val;
+                l2 = l2->next;
+            }
             carry = sum / 10;
             iter->next = new ListNode(sum % 10);
             iter = iter->next;
-            if (l1) l1 = l1->next;
-            if (l2) l2 = l2->next;
         }
         iter = head->next;
         delete head;
-        return iter;        
+        return iter;
     }
 };
