@@ -11,11 +11,11 @@ public:
         vals['M' - 'C'] = 1000;
         int n = s.size(), result = 0;
         for (int i = 0; i < n - 1; ++i) {
-            if (vals[s[i] - 'C'] < vals[s[i + 1] - 'C']) {
-                result -= vals[s[i] - 'C'];
-            } else {
-                result += vals[s[i] - 'C'];
+            int curr = vals[s[i] - 'C'], next = vals[s[i + 1] - 'C'];
+            if (curr < next) {
+                curr *= -1;
             }
+            result += curr;
         }
         result += vals[s[n - 1] - 'C'];
         return result;
