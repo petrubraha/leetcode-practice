@@ -1,27 +1,33 @@
+class Node {
+public:
+    int value, minimum;
+    Node *next;
+    Node(int value, int minimum, Node *next) : value(value), minimum(minimum), next(next) {}
+};
+
 class MinStack {
-    stack<int> vals, mins;
-public:    
+    Node *node;
+public:
     void push(int value) {
-        if (vals.empty()) {
-            vals.push(value);
-            mins.push(value);
-        } else {
-            vals.push(value);
-            mins.push(min(value, mins.top()));
+        int minimum = value;
+        if (node) {
+            minimum = min(node->minimum, value);
         }
+        node = new Node(value, minimum, node);
     }
     
     void pop() {
-        vals.pop();
-        mins.pop();
+        Node *iter = node;
+        node = node->next;
+        delete iter;
     }
     
     int top() {
-        return vals.top();
+        return node->value;
     }
     
     int getMin() {
-        return mins.top();
+        return node->minimum;
     }
 };
 
