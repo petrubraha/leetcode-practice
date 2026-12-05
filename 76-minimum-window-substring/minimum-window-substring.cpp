@@ -5,30 +5,38 @@ public:
         if (n > m) {
             return "";
         }
-        unordered_map<char, int> tCounts;
-        tCounts.reserve(2 * 26);
-        for (char chr : t) {
-            tCounts[chr]++;
+        int need = 0;
+        int tFreq[256] = {};
+        for (int i = 0; i < n; ++i) {
+            if (tFreq[t[i]] == 0) {
+                need++;
+            }
+            tFreq[t[i]]++;
         }
-        int wL = 0, wR = m + 1;
-        int needed = tCounts.size();
+        int have = 0;
+        int sFreq[256] = {};
+        int solL = 0, solR = m;
         for (int l = 0, r = 0; r < m; ++r) {
-            if (auto tIt = tCounts.find(s[r]); tIt != tCounts.end() && --tIt->second == 0) {
-                needed--;
+            char c = s[r];
+            if (++sFreq[c] == tFreq[c]) {
+                have++;
             }
-            while (needed == 0) {
-                // save the solution found.
-                if (r - l < wR - wL) {
-                    wL = l;
-                    wR = r;
+            while (need == have) {
+                if (r - l < solR - solL) {
+                    solL = l;
+                    solR = r;
                 }
-                // try to shrink it.
-                if (auto tIt = tCounts.find(s[l]); tIt != tCounts.end() && ++tIt->second > 0) {
-                    needed++;
-                }
+                c = s[l];
+                sFreq[c]--;
                 l++;
+                if (tFreq[c] && sFreq[c] < tFreq[c]) {
+                    have--;
+                }
             }
         }
-        return wR == m + 1 ? "" : s.substr(wL, wR - wL + 1);
+        if (solL == 0 && solR == m) {
+            return "";
+        }
+        return s.substr(solL, solR - solL + 1);
     }
 };
