@@ -1,18 +1,18 @@
 class Solution {
 public:
     int lengthOfLongestSubstring(string s) {
-        int n = s.size();
-        int l = 0, r = 0;
-        int maxLen = 0;
-        int chrToIdx[256] = {};
+        int n = s.size(), l = 0, r = 0;
+        int freq[256] = {};
+        int len = 0;
         while (r < n) {
-            if (chrToIdx[s[r]] > l) {
-                l = chrToIdx[s[r]];
+            char c = s[r];
+            if (freq[c] > l) {
+                l = freq[c];
             }
-            chrToIdx[s[r]] = r + 1;
-            maxLen = max(maxLen, r - l + 1);
+            freq[c] = r + 1;
+            len = max(len, r - l + 1);
             r++;
         }
-        return maxLen;
+        return len;
     }
 };
