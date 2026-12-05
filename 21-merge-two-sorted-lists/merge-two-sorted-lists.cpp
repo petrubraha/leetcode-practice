@@ -9,27 +9,26 @@
  * };
  */
 class Solution {
-    ListNode* getSmaller(ListNode *&list1, ListNode *&list2) {
-        if (!list2 || (list1 && list1->val < list2->val)) {
-            ListNode *head = list1;
-            list1 = list1->next;
-            return head;
-        }
-        ListNode *head = list2;
-        list2 = list2->next;
-        return head;
-    }
-
 public:
     ListNode* mergeTwoLists(ListNode* list1, ListNode* list2) {
-        if (list1 == nullptr && list2 == nullptr) {
-            return nullptr;
-        }
-        ListNode *iter = getSmaller(list1, list2), *head = iter;
-        while (list1 || list2) {
-            iter->next = getSmaller(list1, list2);
+        ListNode *head = new ListNode(), *iter = head;
+        while (list1 && list2) {
+            if (list1->val <= list2->val) {
+                iter->next = list1;
+                list1 = list1->next;
+            } else {
+                iter->next = list2;
+                list2 = list2->next;
+            }
             iter = iter->next;
         }
-        return head;
+        if (list1) {
+            iter->next = list1;
+        } else if (list2) {
+            iter->next = list2;
+        }
+        iter = head->next;
+        delete head;
+        return iter;
     }
 };
