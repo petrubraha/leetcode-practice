@@ -1,18 +1,21 @@
 class Solution {
 public:
     vector<int> maxSlidingWindow(vector<int>& nums, int k) {
-        int n = nums.size(), windowsCount = n - k + 1;
-        vector<int> leftMax(nums), rightMax(nums), result(windowsCount);
-        for (int leftIdx = 1, rightIdx = n - 2; leftIdx < n; leftIdx++, rightIdx--) {
-            if (rightIdx % k) {
-                leftMax[rightIdx] = max(leftMax[rightIdx + 1], nums[rightIdx]);
+        int n = nums.size();
+        deque<int> q;
+        vector<int> result;
+        result.reserve(n - k + 1);
+        for (int i = 0; i < n; ++i) {
+            while (!q.empty() && nums[i] >= nums[q.back()]) {
+                q.pop_back();
             }
-            if (leftIdx % k) {
-                rightMax[leftIdx] = max(rightMax[leftIdx - 1], nums[leftIdx]);
+            q.push_back(i);
+            if (i - q.front() >= k) {
+                q.pop_front();
             }
-        }
-        for (int i = 0; i < windowsCount; ++i) {
-            result[i] = max(leftMax[i], rightMax[i + k - 1]);
+            if (i + 1 >= k) {
+                result.push_back(nums[q.front()]);
+            }
         }
         return result;
     }
