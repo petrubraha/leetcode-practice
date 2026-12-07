@@ -1,11 +1,11 @@
 class Solution {
 public:
     int minimumPartition(string s, int k) {
-        int n = s.size(), l = 0, r = 0;
         int result = 0;
         long long number = 0;
-        while (r < n) {
-            long long digit = s[r] - '0';
+        int n = s.size();
+        for (int i = 0; i < n; ++i) {
+            long long digit = s[i] - '0';
             if (digit > k) {
                 return -1;
             }
@@ -15,7 +15,6 @@ public:
                 number = digit;
                 result++;
             }
-            r++;
         }
         if (number > k) {
             return result + 2;
