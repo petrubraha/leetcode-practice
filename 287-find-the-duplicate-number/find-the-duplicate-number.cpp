@@ -1,21 +1,21 @@
 class Solution {
 public:
     int findDuplicate(vector<int>& nums) {
-        int n = nums.size() - 1, bits = 32, result = 0;
+        int bits = 32, n = nums.size() - 1, result = 0;
         for (int i = 0; i < bits; ++i) {
             int mask = 1 << i;
-            int expectedSetBits = 0, actualSetBits = 0;
-            for (int num = 1; num < n + 1; ++num) {
-                if (mask & num) {
-                    expectedSetBits++;
+            int need = 0, have = 0;
+            for (int i = 1; i <= n; ++i) {
+                if (mask & i) {
+                    need++;
                 }
             }
             for (int i = 0; i < n + 1; ++i) {
                 if (mask & nums[i]) {
-                    actualSetBits++;
+                    have++;
                 }
             }
-            if (actualSetBits > expectedSetBits) {
+            if (have > need) {
                 result |= mask;
             }
         }
