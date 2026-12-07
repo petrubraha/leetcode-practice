@@ -5,15 +5,13 @@ public:
         unordered_map<int, int> seen;
         seen.reserve(n);
         for (int i = 0; i < n; ++i) {
-            auto it = seen.find(nums[i]);
-            if (it == seen.end()) {
-                seen[nums[i]] = i;
-                continue;
+            auto [it, inserted] = seen.try_emplace(nums[i], i);
+            if (!inserted) {
+                if (i - it->second <= k) {
+                    return true;
+                }
+                it->second = i;
             }
-            if (nums[i] == nums[it->second] && i - it->second <= k) {
-                return true;
-            }
-            seen[nums[i]] = i;
         }
         return false;
     }
