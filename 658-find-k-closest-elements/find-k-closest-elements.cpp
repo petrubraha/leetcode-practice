@@ -6,22 +6,17 @@ public:
             sum += abs(arr[i] - x);
         }
         int n = arr.size();
-        int l = 0;
-        for (int i = 1; i + k <= n; ++i) {
-            int newSum = sum;
-            newSum -= abs(arr[i - 1] - x);
-            newSum += abs(arr[i + k - 1] - x);
-            if (newSum > sum) {
+        int w = 0;
+        for (int i = 1; i < n - k + 1; ++i) {
+            int val = sum - abs(arr[i - 1] - x) + abs(arr[i + k - 1] - x);
+            if (val > sum) {
                 break;
-            } else if (newSum < sum) {
-                sum = newSum;
-                l = i;
+            } else if (val < sum) {
+                sum = val;
+                w = i;
             }
         }
-        vector<int> result(k, arr[l]);
-        for (int i = 1; i < k; ++i) {
-            result[i] = arr[l + i];
-        }
-        return result;
+        auto begin = arr.begin() + w, end = begin + k;
+        return vector<int>(begin, end);
     }
 };
