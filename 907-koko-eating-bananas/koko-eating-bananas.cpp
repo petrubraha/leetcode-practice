@@ -1,22 +1,23 @@
 class Solution {
 public:
     int minEatingSpeed(vector<int>& piles, int h) {
-        int n = piles.size(), l = 1, r = 0;
+        int n = piles.size(), r = 0;
         for (int i = 0; i < n; ++i) {
             r = max(r, piles[i]);
         }
+        int l = 1;
         int result = 0;
         while (l <= r) {
-            int m = l + (r - l) / 2;
-            long long a = 0;
+            int k = l + (r - l) / 2;
+            long long need = 0;
             for (int i = 0; i < n; ++i) {
-                a = a + piles[i] / m + ((piles[i] % m) > 0 ? 1 : 0);
+                need += (piles[i] + k - 1) / k;
             }
-            if (a > h) {
-                l = m + 1;
+            if (need > h) {
+                l = k + 1;
             } else {
-                result = m;
-                r = m - 1;
+                r = k - 1;
+                result = k;
             }
         }
         return result;
