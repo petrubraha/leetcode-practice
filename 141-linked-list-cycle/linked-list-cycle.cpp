@@ -10,14 +10,11 @@ class Solution {
 public:
     bool hasCycle(ListNode *head) {
         ListNode *fast = head;
-        while (head && fast) {
+        while (fast && fast->next) {
             head = head->next;
-            fast = fast->next;
-            if (fast) {
-                fast = fast->next;
-                if (head == fast) {
-                    return true;
-                }
+            fast = fast->next->next;
+            if (head == fast) {
+                return true;
             }
         }
         return false;
