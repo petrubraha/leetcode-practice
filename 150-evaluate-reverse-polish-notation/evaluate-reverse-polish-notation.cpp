@@ -1,26 +1,27 @@
 class Solution {
-    bool isOperation(string& str) {
-        return str == "+" || str == "-" || str == "*" || str == "/";
-    }
-
 public:
     int evalRPN(vector<string>& tokens) {
+        int n = tokens.size();
         stack<int> operands;
-        for (string& tok : tokens) {
-            if (!isOperation(tok)) {
-                operands.push(stoi(tok));
-                continue;
-            }
-            int last = operands.top(); operands.pop();
-            int frst = operands.top(); operands.pop();
-            if (tok == "+") {
-                operands.push(frst + last);
-            } else if (tok == "-") {
-                operands.push(frst - last);
-            } else if (tok == "*") {
-                operands.push(frst * last);
-            } else if (tok == "/") {
-                operands.push(frst / last);
+        for (int i = 0; i < n; ++i) {
+            if (tokens[i] == "+") {
+                int num1 = operands.top(); operands.pop();
+                int num0 = operands.top(); operands.pop();
+                operands.push(num0 + num1);
+            } else if (tokens[i] == "-") {
+                int num1 = operands.top(); operands.pop();
+                int num0 = operands.top(); operands.pop();
+                operands.push(num0 - num1);
+            } else if (tokens[i] == "*") {
+                int num1 = operands.top(); operands.pop();
+                int num0 = operands.top(); operands.pop();
+                operands.push(num0 * num1);
+            } else if (tokens[i] == "/") {
+                int num1 = operands.top(); operands.pop();
+                int num0 = operands.top(); operands.pop();
+                operands.push(num0 / num1);
+            } else {
+                operands.push(stoi(tokens[i]));
             }
         }
         return operands.top();
