@@ -1,7 +1,7 @@
 class Solution {
-    bool isFreqEqual(int* freq1, int* freq2) {
-        for (int i = 0; i < 26; ++i) {
-            if (freq1[i] != freq2[i]) {
+    bool checkFreq(short* f1, short* f2) {
+        for (short i = 0; i < 26; ++i) {
+            if (f1[i] != f2[i]) {
                 return false;
             }
         }
@@ -10,22 +10,26 @@ class Solution {
 
 public:
     bool checkInclusion(string s1, string s2) {
-        int s1N = s1.size(), s2N = s2.size();
-        if (s1N > s2N) {
+        short n1 = s1.size(), n2 = s2.size();
+        if (n1 > n2) {
             return false;
         }
-        int s1Freq[26] = {}, s2Freq[26] = {};
-        for (int i = 0; i < s1N; ++i) {
-            s1Freq[s1[i] - 'a']++;
-            s2Freq[s2[i] - 'a']++;
+        short f1[26] = {}, f2[26] = {};
+        for (short i = 0; i < n1; ++i) {
+            f1[s1[i] - 'a']++;
+            f2[s2[i] - 'a']++;
         }
-        if (isFreqEqual(s1Freq, s2Freq)) {
+        if (checkFreq(f1, f2)) {
             return true;
         }
-        for (int l = 1; l + s1N <= s2N; ++l) {
-            s2Freq[s2[l - 1] - 'a']--;
-            s2Freq[s2[l + s1N - 1] - 'a']++;
-            if (isFreqEqual(s1Freq, s2Freq)) {
+        for (short i = 1; i < n2 - n1 + 1; ++i) {
+            char toRemove = s2[i - 1] - 'a', toAdd = s2[i + n1 - 1] - 'a';
+            if (toRemove == toAdd) {
+                continue;
+            }
+            f2[toRemove]--;
+            f2[toAdd]++;
+            if (checkFreq(f1, f2)) {
                 return true;
             }
         }
