@@ -1,20 +1,20 @@
 class Solution {
 public:
     int trap(vector<int>& height) {
-        int water = 0;
         int l = 0, r = height.size() - 1;
-        int maxLeft = height[l], maxRght = height[r];
+        int maxL = height[l], maxR = height[r];
+        int area = 0;
         while (l < r) {
-            if (maxLeft < maxRght) {
+            if (maxL <= maxR) {
                 l++;
-                water += max(maxLeft - height[l], 0);
-                maxLeft = max(maxLeft, height[l]);
+                area += max(maxL - height[l], 0);
+                maxL = max(maxL, height[l]);
             } else {
                 r--;
-                water += max(maxRght - height[r], 0);
-                maxRght = max(maxRght, height[r]);
+                area += max(maxR - height[r], 0);
+                maxR = max(maxR, height[r]);
             }
         }
-        return water;
+        return area;
     }
 };
