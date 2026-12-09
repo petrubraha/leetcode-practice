@@ -3,17 +3,14 @@ public:
     vector<int> dailyTemperatures(vector<int>& temperatures) {
         int n = temperatures.size();
         vector<int> result(n, 0);
-        stack<int> numbers, indexes;
-        for (int i = n - 1; i >= 0; --i) {
-            while (!numbers.empty() && temperatures[i] >= numbers.top()) {
-                numbers.pop();
-                indexes.pop();
+        stack<int> s;
+        for (int i = 0; i < n; ++i) {
+            while (!s.empty() && temperatures[i] > temperatures[s.top()]) {
+                int idx = s.top();
+                s.pop();
+                result[idx] = i - idx;
             }
-            if (!numbers.empty()) {
-                result[i] = indexes.top() - i;
-            }
-            numbers.push(temperatures[i]);
-            indexes.push(i);
+            s.push(i);
         }
         return result;
     }
