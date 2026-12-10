@@ -25,7 +25,7 @@ public:
                 }
                 c = s[l] - 'A';
                 l++;
-                if (--sF[c] < tF[c] && tF[c]) {
+                if (--sF[c] < tF[c]) {
                     need++;
                 }
             }
