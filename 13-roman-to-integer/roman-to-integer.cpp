@@ -1,22 +1,22 @@
 class Solution {
 public:
     int romanToInt(string s) {
-        int vals[23] = {};
-        vals['I' - 'C'] = 1;
-        vals['V' - 'C'] = 5;
-        vals['X' - 'C'] = 10;
-        vals['L' - 'C'] = 50;
-        vals['C' - 'C'] = 100;
-        vals['D' - 'C'] = 500;
-        vals['M' - 'C'] = 1000;
-        int n = s.size(), maximum = vals[s[n - 1] - 'C'], result = maximum;
-        for (int i = n - 2; i >= 0; --i) {
-            int curr = vals[s[i] - 'C'];
-            if (curr < maximum) {
-                result -= curr;
+        int v[23] = {};
+        v['I' - 'C'] = 1;
+        v['V' - 'C'] = 5;
+        v['X' - 'C'] = 10;
+        v['L' - 'C'] = 50;
+        v['C' - 'C'] = 100;
+        v['D' - 'C'] = 500;
+        v['M' - 'C'] = 1000;
+        int n = s.size(), maximum = 0, result = 0;
+        for (int i = n - 1; i >= 0; --i) {
+            int value = v[s[i] - 'C'];
+            if (value >= maximum) {
+                maximum = value;
+                result += value;
             } else {
-                result += curr;
-                maximum = curr;
+                result -= value;
             }
         }
         return result;
