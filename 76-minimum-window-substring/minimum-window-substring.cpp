@@ -5,38 +5,34 @@ public:
         if (n > m) {
             return "";
         }
+        int tF[64] = {}, sF[64] = {};
         int need = 0;
-        int tFreq[256] = {};
         for (int i = 0; i < n; ++i) {
-            if (tFreq[t[i]] == 0) {
-                need++;
+            if (++tF[t[i] - 'A'] == 1) {
+                ++need;
             }
-            tFreq[t[i]]++;
         }
-        int have = 0;
-        int sFreq[256] = {};
-        int solL = 0, solR = m;
+        int aL = 0, aR = m;
         for (int l = 0, r = 0; r < m; ++r) {
-            char c = s[r];
-            if (++sFreq[c] == tFreq[c]) {
-                have++;
+            char c = s[r] - 'A';
+            if (++sF[c] == tF[c]) {
+                need--;
             }
-            while (need == have) {
-                if (r - l < solR - solL) {
-                    solL = l;
-                    solR = r;
+            while (need == 0) {
+                if (r - l < aR - aL) {
+                    aL = l;
+                    aR = r;
                 }
-                c = s[l];
-                sFreq[c]--;
+                c = s[l] - 'A';
                 l++;
-                if (tFreq[c] && sFreq[c] < tFreq[c]) {
-                    have--;
+                if (--sF[c] < tF[c] && tF[c]) {
+                    need++;
                 }
             }
         }
-        if (solL == 0 && solR == m) {
+        if (aR - aL == m) {
             return "";
         }
-        return s.substr(solL, solR - solL + 1);
+        return s.substr(aL, aR - aL + 1);
     }
 };
