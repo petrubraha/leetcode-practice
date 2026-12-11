@@ -11,25 +11,19 @@
 class Solution {
 public:
     void reorderList(ListNode* head) {
-        deque<ListNode*> q;
+        vector<ListNode*> arr;
+        arr.reserve(5 * 10000);
         ListNode* iter = head;
         while (iter) {
-            q.push_back(iter);
+            arr.push_back(iter);
             iter = iter->next;
         }
-        while (!q.empty()) {
-            ListNode* front = q.front();
-            q.pop_front();
-            if (q.empty()) {
-                iter = front;
-                break;
-            }
-            ListNode* back = q.back();
-            q.pop_back();
-            iter = front->next;
-            front->next = back;
-            back->next = iter;
+        int n = arr.size();
+        for (int i = 0; i < n / 2; ++i) {
+            iter = arr[i]->next;
+            arr[i]->next = arr[n - 1 - i];
+            arr[n - 1 - i]->next = iter;
         }
-        iter->next = nullptr;
+        if (iter) iter->next = nullptr;
     }
 };
