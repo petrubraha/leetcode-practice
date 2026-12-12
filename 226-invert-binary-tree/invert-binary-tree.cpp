@@ -16,9 +16,9 @@ public:
             return nullptr;
         }
         TreeNode *left = root->left, *right = root->right;
+        invertTree(left);
         root->left = right;
         root->right = left;
-        invertTree(left);
         invertTree(right);
         return root;
     }
