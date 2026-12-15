@@ -11,25 +11,28 @@
 class Solution {
 public:
     ListNode* addTwoNumbers(ListNode* l1, ListNode* l2) {
-        ListNode *head = new ListNode(), *iter = head, *prev = nullptr;
-        int carry = 0;
-        while (l1 || l2 || carry) {
-            int sum = carry;
+        ListNode *iter = new ListNode(), *result = iter;
+        int c = 0;
+        while (l1 || l2 || c) {
+            ListNode* curr = nullptr;
             if (l1) {
-                sum += l1->val;
+                c += l1->val;
+                curr = l1;
                 l1 = l1->next;
             }
             if (l2) {
-                sum += l2->val;
+                c += l2->val;
+                curr = curr ? curr : l2;
                 l2 = l2->next;
             }
-            carry = sum / 10;
-            iter->val = sum % 10;
-            prev = iter;
-            iter = iter->next = new ListNode();
+            curr = curr ? curr : new ListNode();
+            curr->val = c % 10;
+            c /= 10;
+            iter = iter->next = curr;
         }
+        iter = result;
+        result = result->next;
         delete iter;
-        prev->next = nullptr;
-        return head;
+        return result;        
     }
 };
