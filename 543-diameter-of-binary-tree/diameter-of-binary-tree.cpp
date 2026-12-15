@@ -9,25 +9,22 @@
  *     TreeNode(int x, TreeNode *left, TreeNode *right) : val(x), left(left), right(right) {}
  * };
  */
-
 class Solution {
-    int getTreeSize(TreeNode* root, int& best) {
+    // returns the depth, and the diameter respectively for a tree node.
+    pair<int, int> findDiameter(TreeNode* root) {
         if (root == nullptr) {
-            return 0;
+            return {0, 0};
         }
-        int b0 = 0, b1 = 0, b2 = 0;
-        int l = getTreeSize(root->left, b1);
-        int r = getTreeSize(root->right, b2);
-        b0 = 1 + l + r;
-        b0 = max(b0, b1);
-        b0 = max(b0, b2);
-        best = max(best, b0);
-        return 1 + max(l, r);
+        auto pL = findDiameter(root->left);
+        auto pR = findDiameter(root->right);
+        int d = 1 + max(pL.first, pR.first);
+        int s = max(pL.second, pR.second);
+        s = max(s, 1 + pL.first + pR.first);
+        return {d, s};
     }
 public:
     int diameterOfBinaryTree(TreeNode* root) {
-        int best = 0;
-        getTreeSize(root, best);
-        return max(best - 1, 0);
+        auto [_, result] = findDiameter(root);
+        return max(0, result - 1);
     }
 };
