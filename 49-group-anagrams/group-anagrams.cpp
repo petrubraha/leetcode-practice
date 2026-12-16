@@ -2,17 +2,17 @@ class Solution {
 public:
     vector<vector<string>> groupAnagrams(vector<string>& strs) {
         vector<vector<string>> result;
-        unordered_map<string, int> anagramToIndex;
-        for (const string& str: strs) {
-            string anagram(26, 0);
-            for (char chr : str) {
-                anagram[chr - 'a']++;
+        unordered_map<string, int> m;
+        for (const string& str : strs) {
+            string f(26, 0);
+            for (char c : str) {
+                f[c - 'a']++;
             }
-            auto ans = anagramToIndex.try_emplace(anagram, result.size());
-            if (ans.second) {
-                result.emplace_back(1, str);
+            auto [it, inserted] = m.try_emplace(f, result.size());
+            if (inserted) {
+                result.push_back({str});
             } else {
-                result[ans.first->second].push_back(str);
+                result[it->second].push_back(str);
             }
         }
         return result;
