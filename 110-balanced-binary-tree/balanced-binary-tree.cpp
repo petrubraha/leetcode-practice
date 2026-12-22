@@ -10,7 +10,6 @@
  * };
  */
 class Solution {
-
     int getBalance(TreeNode* root) {
         if (root == nullptr) {
             return 0;
