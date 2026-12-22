@@ -11,8 +11,8 @@
 class Solution {
 public:
     void reorderList(ListNode* head) {
-        ListNode* iter = head;
         deque<ListNode*> q;
+        ListNode* iter = head;
         while (iter) {
             q.push_back(iter);
             iter = iter->next;
