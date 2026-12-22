@@ -10,25 +10,28 @@
  * };
  */
 class Solution {
-    pair<bool, int> getBalanceAndNodes(TreeNode* root) {
+    static constexpr int invalid = -1;
+
+    int getBalance(TreeNode* root) {
         if (root == nullptr) {
-            return {true, 0};
+            return 0;
         }
-        auto lp = getBalanceAndNodes(root->left);
-        if (!lp.first) {
-            return {false, 0};
+        int lb = getBalance(root->left);
+        if (lb == invalid) {
+            return invalid;
         }
-        auto rp = getBalanceAndNodes(root->right);
-        if (!rp.first) {
-            return {false, 0};
+        int rb = getBalance(root->right);
+        if (rb == invalid) {
+            return invalid;
         }
-        bool balance = abs(lp.second - rp.second) <= 1;
-        int nodes = 1 + max(lp.second, rp.second);
-        return {balance, nodes};
+        if (abs(lb - rb) > 1) {
+            return invalid;
+        }
+        return 1 + max(lb, rb);
     }
 
 public:
     bool isBalanced(TreeNode* root) {
-        return getBalanceAndNodes(root).first;
+        return getBalance(root) != invalid;
     }
 };
