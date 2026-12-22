@@ -9,28 +9,26 @@
  *     TreeNode(int x, TreeNode *left, TreeNode *right) : val(x), left(left), right(right) {}
  * };
  */
-
 class Solution {
-    bool isBalancedWithHeight(TreeNode* root, int& h) {
+    pair<bool, int> getBalanceAndNodes(TreeNode* root) {
         if (root == nullptr) {
-          return true;
+            return {true, 0};
         }
-        int l = 0;
-        if (!isBalancedWithHeight(root->left, l)) {
-            return false;
+        auto lp = getBalanceAndNodes(root->left);
+        if (!lp.first) {
+            return {false, 0};
         }
-        int r = 0;
-        if (!isBalancedWithHeight(root->right, r)) {
-            return false;
+        auto rp = getBalanceAndNodes(root->right);
+        if (!rp.first) {
+            return {false, 0};
         }
-        int diff = abs(l - r);
-        h = 1 + max(l, r);
-        return diff <= 1;
+        bool balance = abs(lp.second - rp.second) <= 1;
+        int nodes = 1 + max(lp.second, rp.second);
+        return {balance, nodes};
     }
 
 public:
     bool isBalanced(TreeNode* root) {
-        int h = 0;
-        return isBalancedWithHeight(root, h);
+        return getBalanceAndNodes(root).first;
     }
 };
