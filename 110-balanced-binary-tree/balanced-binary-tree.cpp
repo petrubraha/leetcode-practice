@@ -10,28 +10,27 @@
  * };
  */
 class Solution {
-    static constexpr int invalid = -1;
 
     int getBalance(TreeNode* root) {
         if (root == nullptr) {
             return 0;
         }
         int lb = getBalance(root->left);
-        if (lb == invalid) {
-            return invalid;
+        if (lb == -1) {
+            return -1;
         }
         int rb = getBalance(root->right);
-        if (rb == invalid) {
-            return invalid;
+        if (rb == -1) {
+            return -1;
         }
         if (abs(lb - rb) > 1) {
-            return invalid;
+            return -1;
         }
         return 1 + max(lb, rb);
     }
 
 public:
     bool isBalanced(TreeNode* root) {
-        return getBalance(root) != invalid;
+        return getBalance(root) != -1;
     }
 };
