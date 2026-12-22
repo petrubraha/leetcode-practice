@@ -1,24 +1,27 @@
 class Solution {
 public:
     int findDuplicate(vector<int>& nums) {
-        int bits = 32, n = nums.size() - 1, result = 0;
-        for (int i = 0; i < bits; ++i) {
-            int mask = 1 << i;
-            int need = 0, have = 0;
-            for (int i = 1; i <= n; ++i) {
-                if (mask & i) {
-                    need++;
-                }
-            }
-            for (int i = 0; i < n + 1; ++i) {
-                if (mask & nums[i]) {
-                    have++;
-                }
-            }
-            if (have > need) {
-                result |= mask;
-            }
+        /**
+fast = 2slow
+fast = p + 2c - x
+slow = p + c - x
+p + 2c - x = 2p + 2c - 2x
+0 = p - x
+
+k = mλ
+offset(x_k) = (k − μ) mod λ = (mλ − μ) mod λ = (−μ) mod λ
+(−μ + d) mod λ = 0   ⇔   d ≡ μ (mod λ)
+        */
+        int slow = 0, fast = 0;
+        do {
+            slow = nums[slow];
+            fast = nums[nums[fast]];
+        } while (slow != fast);
+        slow = 0;
+        while (slow != fast) {
+            slow = nums[slow];
+            fast = nums[fast];
         }
-        return result;
+        return slow;
     }
 };
