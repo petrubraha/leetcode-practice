@@ -15,11 +15,9 @@ public:
         if (root == nullptr) {
             return nullptr;
         }
-        TreeNode *left = root->left, *right = root->right;
-        invertTree(left);
-        invertTree(right);
-        root->left = right;
-        root->right = left;
-        return root;
+        TreeNode* l = root->left, * r = root->right;
+        root->left = invertTree(r);
+        root->right = invertTree(l);
+        return root;        
     }
 };
