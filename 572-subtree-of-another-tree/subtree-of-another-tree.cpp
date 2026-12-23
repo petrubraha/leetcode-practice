@@ -9,18 +9,14 @@
  *     TreeNode(int x, TreeNode *left, TreeNode *right) : val(x), left(left), right(right) {}
  * };
  */
-
 class Solution {
-    bool isSame(TreeNode* r1, TreeNode* r2) {
-        if (!r1 || !r2) {
-            if (r1 == r2) {
-                return true;
-            }
-            return false;
+    bool isEqual(TreeNode* r1, TreeNode* r2) {
+        if (r1 == nullptr || r2 == nullptr) {
+            return r1 == r2;
         }
         return r1->val == r2->val &&
-            isSame(r1->left, r2->left) &&
-            isSame(r1->right, r2->right);
+            isEqual(r1->left, r2->left) &&
+            isEqual(r1->right, r2->right);
     }
 
 public:
@@ -28,10 +24,8 @@ public:
         if (root == nullptr) {
             return false;
         }
-        if (root->val == subRoot->val) {
-            if (isSame(root, subRoot)) {
-                return true;
-            }
+        if (isEqual(root, subRoot)) {
+            return true;
         }
         return isSubtree(root->left, subRoot) || isSubtree(root->right, subRoot);
     }
