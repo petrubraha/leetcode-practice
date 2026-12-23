@@ -1,26 +1,15 @@
 class Solution {
-    bool checksAndAdds(unordered_set<char>& nums, char chr) {
-        if (chr == '.') {
-            return false;
-        }
-        if (nums.find(chr) != nums.end()) {
-            return true;
-        }
-        nums.insert(chr);
-        return false;
-    }
-
 public:
     bool isValidSudoku(vector<vector<char>>& board) {
-        array<unordered_set<char>, 9> columnSets, squareSets;
+        // 9 sets for column sets, the rest for square sets.
+        bool sets[18][9] = {};
         for (int i = 0; i < 9; ++i) {
-            unordered_set<char> rowSet;
+            bool rowSet[9] = {};
             for (int j = 0; j < 9; ++j) {
-                if (checksAndAdds(rowSet, board[i][j]) ||
-                    checksAndAdds(columnSets[j], board[i][j]) ||
-                    checksAndAdds(squareSets[(i / 3) * 3 + j / 3], board[i][j])) {
-                    return false;
-                }
+                char c = board[i][j] - '1';
+                if (c == '.' - '1') continue;
+                if (rowSet[c] || sets[j][c] || sets[9 + i / 3 + 3 * (j / 3)][c]) return false;
+                rowSet[c] = sets[j][c] = sets[9 + i / 3 + 3 * (j / 3)][c] = true;
             }
         }
         return true;
