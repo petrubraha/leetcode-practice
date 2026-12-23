@@ -10,21 +10,18 @@
  * };
  */
 class Solution {
-    // returns the depth, and the diameter respectively for a tree node.
-    pair<int, int> findDiameter(TreeNode* root) {
-        if (root == nullptr) {
+    pair<int, int> getDiameterAndSize(TreeNode* n) {
+        if (n == nullptr) {
             return {0, 0};
         }
-        auto pL = findDiameter(root->left);
-        auto pR = findDiameter(root->right);
-        int d = 1 + max(pL.first, pR.first);
-        int s = max(pL.second, pR.second);
-        s = max(s, 1 + pL.first + pR.first);
-        return {d, s};
+        auto l = getDiameterAndSize(n->left), r = getDiameterAndSize(n->right);
+        int diameter = l.second + r.second, size = 1 + max(l.second, r.second);
+        diameter = max(diameter, l.first);
+        diameter = max(diameter, r.first);
+        return {diameter, size};
     }
 public:
     int diameterOfBinaryTree(TreeNode* root) {
-        auto [_, result] = findDiameter(root);
-        return max(0, result - 1);
+        return getDiameterAndSize(root).first;
     }
 };
