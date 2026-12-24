@@ -1,42 +1,47 @@
 class TimeMap {
-    unordered_map<string, vector<int>> stk;
-    unordered_map<string, unordered_map<int, string>> hsh;
+    unordered_map<string, vector<string>> kv;
+    unordered_map<string, vector<int>> kt;
 public:
     TimeMap() {
-        stk.reserve(100);
-        hsh.reserve(100);
+        kv.reserve(16);
+        kt.reserve(16);
     }
     
     void set(string key, string value, int timestamp) {
-        auto [it, in] = stk.try_emplace(key);
-        if (in) {
-            it->second.reserve(100);
-        }
-        it->second.push_back(timestamp);
-        auto [ith, inh] = hsh.try_emplace(key);
-        if (inh) {
-            ith->second.reserve(100);
-        }
-        ith->second[timestamp] = value;
+        kv[key].push_back(value);
+        kt[key].push_back(timestamp);
     }
     
     string get(string key, int timestamp) {
-        auto it = hsh.find(key);
-        if (it == hsh.end()) {
+        auto it = kt.find(key);
+        if (it == kt.end()) {
             return "";
         }
-        // search timestamp.
-        vector<int>& times = stk[key];
-        int l = 0, r = times.size() - 1, t = 0;
+        vector<int>& timestamps = it->second;
+        int n = timestamps.size(), l = 0, r = n - 1, result = -1;
         while (l <= r) {
             int m = l + (r - l) / 2;
-            if (times[m] > timestamp) {
-                r = m - 1;
-            } else {
-                t = times[m];
+            if (timestamps[m] == timestamp) {
+                result = m;
+                break;
+            }
+            if (timestamps[m] < timestamp) {
+                result = m;
                 l = m + 1;
+            } else {
+                r = m - 1;
             }
         }
-        return it->second[t];
+        if (result == -1) {
+            return "";
+        }
+        return kv[key][result];
     }
 };
+
+/**
+ * Your TimeMap object will be instantiated and called as such:
+ * TimeMap* obj = new TimeMap();
+ * obj->set(key,value,timestamp);
+ * string param_2 = obj->get(key,timestamp);
+ */
