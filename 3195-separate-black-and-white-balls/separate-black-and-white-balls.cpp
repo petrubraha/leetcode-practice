@@ -1,14 +1,15 @@
 class Solution {
 public:
     long long minimumSteps(string s) {
-        long long result = 0, counts1 = 0;
-        for (char c : s) {
-            if (c == '1') {
-                counts1++;
+        int n = s.size();
+        long long blackCount = 0, moveCount = 0;
+        for (int i = 0; i < n; ++i) {
+            if (s[i] == '1') {
+                blackCount++;
             } else {
-                result += counts1;
+                moveCount += blackCount;
             }
         }
-        return result;
+        return moveCount;
     }
 };
