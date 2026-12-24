@@ -1,31 +1,30 @@
 class TimeMap {
-    unordered_map<string, vector<string>> kv;
-    unordered_map<string, vector<int>> kt;
+    unordered_map<string, pair<vector<int>, vector<string>>> hash;
 public:
     TimeMap() {
-        kv.reserve(16);
-        kt.reserve(16);
+        hash.reserve(16);
     }
     
     void set(string key, string value, int timestamp) {
-        kv[key].push_back(value);
-        kt[key].push_back(timestamp);
+        auto& [times, values] = hash[key];
+        times.push_back(timestamp);
+        values.push_back(move(value));
     }
     
     string get(string key, int timestamp) {
-        auto it = kt.find(key);
-        if (it == kt.end()) {
+        auto it = hash.find(key);
+        if (it == hash.end()) {
             return "";
         }
-        vector<int>& timestamps = it->second;
-        int n = timestamps.size(), l = 0, r = n - 1, result = -1;
+        const auto& [times, values] = it->second;
+        int n = times.size(), l = 0, r = n - 1, result = -1;
         while (l <= r) {
             int m = l + (r - l) / 2;
-            if (timestamps[m] == timestamp) {
+            if (times[m] == timestamp) {
                 result = m;
                 break;
             }
-            if (timestamps[m] < timestamp) {
+            if (times[m] < timestamp) {
                 result = m;
                 l = m + 1;
             } else {
@@ -35,7 +34,7 @@ public:
         if (result == -1) {
             return "";
         }
-        return kv[key][result];
+        return values[result];
     }
 };
 
