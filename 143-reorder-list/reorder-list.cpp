@@ -18,17 +18,17 @@ public:
             iter = iter->next;
         }
         while (!q.empty()) {
-            ListNode* f = q.front();
+            ListNode* front = q.front();
             q.pop_front();
             if (q.empty()) {
-                iter = f;
+                iter = front;
                 break;
             }
-            ListNode* b = q.back();
+            ListNode* back = q.back();
             q.pop_back();
-            iter = f->next;
-            f->next = b;
-            b->next = iter;
+            iter = front->next;
+            front->next = back;
+            back->next = iter;
         }
         iter->next = nullptr;
     }
