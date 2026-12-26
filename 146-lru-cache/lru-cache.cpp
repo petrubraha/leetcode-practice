@@ -1,47 +1,43 @@
 class LRUCache {
-    unordered_map<int, int> kv;
-    unordered_map<int, list<int>::iterator> kt;
-    list<int> ts;
+    unordered_map<int, pair<int, list<int>::iterator>> hash;
+    list<int> order;
     int capacity;
-
 public:
     LRUCache(int capacity): capacity(capacity) {
-        kv.reserve(capacity);
-        kt.reserve(capacity);
+        hash.reserve(capacity);
     }
     
     int get(int key) {
-        auto it = kt.find(key);
-        if (it == kt.end()) {
+        auto it = hash.find(key);
+        if (it == hash.end()) {
             return -1;
         }
-        ts.erase(it->second);
-        ts.push_front(key);
-        it->second = ts.begin();
-        return kv[key];
+        int value = it->second.first;
+        auto listIt = it->second.second;
+        order.erase(listIt);
+        order.push_front(key);
+        it->second.second = order.begin();
+        return value;
     }
     
     void put(int key, int value) {
-        // exists, reorder.
-        auto it = kt.find(key);
-        if (it != kt.end()) {
-            ts.erase(it->second);
-            ts.push_front(key);
-            it->second = ts.begin();
-            kv[key] = value;
+        auto it = hash.find(key);
+        if (it != hash.end()) {
+            auto listIt = it->second.second;
+            order.erase(listIt);
+            order.push_front(key);
+            it->second.first = value;
+            it->second.second = order.begin();
             return;
         }
-        // remove if capacity overflow.
-        if (kt.size() >= capacity) {
-            auto tsEnd = prev(ts.end());
-            kv.erase(*tsEnd);
-            kt.erase(*tsEnd);
-            ts.erase(tsEnd);
+        if (hash.size() >= capacity) {
+            auto listIt = prev(order.end());
+            int listKey = *listIt;
+            order.erase(listIt);
+            hash.erase(hash.find(listKey));
         }
-        // add.
-        ts.push_front(key);
-        kv[key] = value;
-        kt[key] = ts.begin();
+        order.push_front(key);
+        hash[key] = {value, order.begin()}; 
     }
 };
 
