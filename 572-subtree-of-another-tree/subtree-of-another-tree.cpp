@@ -10,23 +10,51 @@
  * };
  */
 class Solution {
-    bool isEqual(TreeNode* r1, TreeNode* r2) {
-        if (r1 == nullptr || r2 == nullptr) {
-            return r1 == r2;
+    void serializeTree(TreeNode* root, string& str) {
+        if (root == nullptr) {
+            str += "-1";
+            return;
         }
-        return r1->val == r2->val &&
-            isEqual(r1->left, r2->left) &&
-            isEqual(r1->right, r2->right);
+        str += "," + to_string(root->val);
+        serializeTree(root->left, str);
+        serializeTree(root->right, str);
+    }
+
+    // sliding window, dynamic programming.
+    bool findPattern(const string& ztr, int patternSize) {
+        int n = ztr.size();
+        vector<int> z(n, 0);
+        int l = 0, r = 0;
+        for (int i = 1; i < n; ++i) {
+            // get the cached starting point.
+            if (i <= r) {
+                // if the cached value exceeds the window, cut it.
+                z[i] = min(z[i - l], r - i + 1);
+            }
+            // extend it as much as possible.
+            while (i + z[i] < n && ztr[z[i]] == ztr[z[i] + i]) {
+                z[i]++;
+            }
+            // fast return statement to optimize the loop.
+            if (z[i] == patternSize) {
+                return true;
+            }
+            // resize the window.
+            if (i + z[i] - 1 > r) {
+                l = i;
+                r = i + z[i] - 1;
+            }
+        }
+        return false;
     }
 
 public:
     bool isSubtree(TreeNode* root, TreeNode* subRoot) {
-        if (root == nullptr) {
-            return false;
-        }
-        if (isEqual(root, subRoot)) {
-            return true;
-        }
-        return isSubtree(root->left, subRoot) || isSubtree(root->right, subRoot);
+        string ztr;
+        serializeTree(subRoot, ztr);
+        int patternSize = ztr.size();
+        ztr += "$";
+        serializeTree(root, ztr);
+        return findPattern(ztr, patternSize);
     }
 };
