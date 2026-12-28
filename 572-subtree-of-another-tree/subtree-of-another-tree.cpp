@@ -10,36 +10,30 @@
  * };
  */
 class Solution {
-    void serializeTree(TreeNode* root, string& str) {
+    void serializeTree(TreeNode* root, string& s) {
         if (root == nullptr) {
-            str += "-1";
+            s += "-";
             return;
         }
-        str += "," + to_string(root->val);
-        serializeTree(root->left, str);
-        serializeTree(root->right, str);
+        s += "`" + to_string(root->val);
+        serializeTree(root->left, s);
+        serializeTree(root->right, s);
     }
 
-    // sliding window, dynamic programming.
-    bool findPattern(const string& ztr, int patternSize) {
-        int n = ztr.size();
+    bool findPattern(const string& s, int patternSize) {
+        int n = s.size();
         vector<int> z(n, 0);
         int l = 0, r = 0;
         for (int i = 1; i < n; ++i) {
-            // get the cached starting point.
             if (i <= r) {
-                // if the cached value exceeds the window, cut it.
-                z[i] = min(z[i - l], r - i + 1);
+                z[i] = min(z[i - l],  r - i + 1);
             }
-            // extend it as much as possible.
-            while (i + z[i] < n && ztr[z[i]] == ztr[z[i] + i]) {
+            while (i + z[i] < n && s[z[i]] == s[z[i] + i]) {
                 z[i]++;
             }
-            // fast return statement to optimize the loop.
             if (z[i] == patternSize) {
                 return true;
             }
-            // resize the window.
             if (i + z[i] - 1 > r) {
                 l = i;
                 r = i + z[i] - 1;
@@ -50,11 +44,11 @@ class Solution {
 
 public:
     bool isSubtree(TreeNode* root, TreeNode* subRoot) {
-        string ztr;
-        serializeTree(subRoot, ztr);
-        int patternSize = ztr.size();
-        ztr += "$";
-        serializeTree(root, ztr);
-        return findPattern(ztr, patternSize);
+        string s;
+        serializeTree(subRoot, s);
+        int patternSize = s.size();
+        s += "=";
+        serializeTree(root, s);
+        return findPattern(s, patternSize);
     }
 };
