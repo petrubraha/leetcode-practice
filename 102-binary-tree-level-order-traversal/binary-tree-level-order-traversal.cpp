@@ -12,33 +12,29 @@
 class Solution {
 public:
     vector<vector<int>> levelOrder(TreeNode* root) {
-        if (!root) {
+        if (root == nullptr) {
             return {};
         }
-        int toProcess = 1;
+        vector<vector<int>> result;
         queue<TreeNode*> q;
         q.push(root);
-        vector<vector<int>> result;
-        result.reserve(16);
-        while (!q.empty()) {
-            int childrenCount = 0;
-            vector<int> res;
-            res.reserve(8);
-            for (int i = 0; i < toProcess; ++i) {
-                TreeNode *iter = q.front(); q.pop();
-                res.push_back(iter->val);
-                if (iter->left) {
-                    q.push(iter->left);
-                    childrenCount++;
+        int n = q.size();
+        while (n) {
+            vector<int> levelNodes;
+            for (int i = 0; i < n; ++i) {
+                TreeNode *t = q.front();
+                q.pop();
+                levelNodes.push_back(t->val);
+                if (t->left) {
+                    q.push(t->left);
                 }
-                if (iter->right) {
-                    q.push(iter->right);
-                    childrenCount++;
+                if (t->right) {
+                    q.push(t->right);
                 }
             }
-            result.push_back(res);
-            toProcess = childrenCount;
+            result.push_back(levelNodes);
+            n = q.size();
         }
-        return result;        
+        return result;
     }
 };
